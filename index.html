@@ -259,14 +259,14 @@
       if (vai) {
         const adultos = [...document.querySelectorAll('#nomesAdultos input')].map(i => i.value.trim()).filter(Boolean);
         const criancas = [...document.querySelectorAll('#nomesCriancas input')].map(i => i.value.trim()).filter(Boolean);
-        const todos = adultos.concat(criancas);
-        dados.set("nome", todos[0] || "");
         dados.set("adultos", adultos.length);
         dados.set("criancas", criancas.length);
-        dados.set("acompanhantes", todos.slice(1).join(", "));
+        dados.set("nomes_adultos", adultos.join(", "));
+        dados.set("nomes_criancas", criancas.join(", "));
       } else {
-        dados.set("nome", campoNomeNao.value.trim());
-        dados.set("adultos", 0); dados.set("criancas", 0); dados.set("acompanhantes", "");
+        dados.set("adultos", 0); dados.set("criancas", 0);
+        dados.set("nomes_adultos", campoNomeNao.value.trim());
+        dados.set("nomes_criancas", "");
       }
       await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: dados });
       document.getElementById("formArea").hidden = true;
