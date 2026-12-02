@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maria Luiza · 20/12 · Confirme sua presença</title>
+<meta name="description" content="Você está convidado! 20/12 às 19h na Casa de Festa Só Alegria. Confirme sua presença.">
+<meta property="og:title" content="Convite · Maria Luiza">
+<meta property="og:description" content="20/12 às 19h · Casa de Festa Só Alegria. Toque para confirmar sua presença!">
+<meta property="og:image" content="convite.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=DM+Serif+Display&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rosa:#e88aa0; --rosa-escuro:#c9667f; --rosa-claro:#f7d3db;
+    --creme:#fdf3ec; --marrom:#9a7466; --marrom-escuro:#6e4f44;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; font-family:"Nunito",system-ui,sans-serif; color:var(--marrom-escuro);
+    background:var(--rosa-claro);
+    background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.55) 1px, transparent 0);
+    background-size:22px 22px;
+  }
+  main{max-width:560px; margin:0 auto; padding:28px 18px 60px}
+  .convite{
+    display:block; width:100%; height:auto; border-radius:14px;
+    box-shadow:0 18px 40px -18px rgba(110,79,68,.45);
+    animation:entra .9s ease-out both;
+  }
+  @keyframes entra{from{opacity:0; transform:translateY(14px) scale(.98)}to{opacity:1; transform:none}}
+  .acoes{display:flex; gap:10px; margin:18px 0 8px; flex-wrap:wrap}
+  .acoes a,.acoes button{
+    flex:1 1 140px; text-align:center; text-decoration:none; cursor:pointer;
+    font:600 15px "Nunito",sans-serif; color:var(--marrom-escuro);
+    background:var(--creme); border:2px solid #fff; border-radius:999px; padding:12px 14px;
+    box-shadow:0 4px 12px -6px rgba(110,79,68,.35); transition:transform .15s;
+  }
+  .acoes a:hover,.acoes button:hover{transform:translateY(-2px)}
+  .cta{
+    display:block; width:100%; margin:14px 0 0; padding:18px; border:0; border-radius:999px; cursor:pointer;
+    font:22px "Rye",serif; letter-spacing:.04em; color:#fff; background:var(--rosa);
+    box-shadow:0 10px 22px -10px var(--rosa-escuro); text-align:center; text-decoration:none;
+    animation:pulsa 2.4s ease-in-out infinite;
+  }
+  @keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+  section.rsvp{
+    margin-top:34px; background:var(--creme); border-radius:18px; padding:28px 22px 26px;
+    border:6px solid #fff; box-shadow:0 18px 40px -22px rgba(110,79,68,.5); position:relative;
+  }
+  .rsvp h2{font:30px "Rye",serif; color:var(--rosa); text-align:center; margin:0 0 4px; letter-spacing:.03em}
+  .rsvp .sub{text-align:center; margin:0 0 22px; font-family:"DM Serif Display",serif; font-size:18px; color:var(--marrom)}
+  .estrela{color:var(--rosa); font-size:20px}
+  label{display:block; font-weight:700; font-size:14px; margin:16px 0 6px}
+  input[type=text],input[type=tel],input[type=number],textarea{
+    width:100%; font:16px "Nunito",sans-serif; color:var(--marrom-escuro);
+    background:#fff; border:2px solid var(--rosa-claro); border-radius:12px; padding:12px 14px; outline:none;
+  }
+  input:focus,textarea:focus{border-color:var(--rosa)}
+  textarea{min-height:80px; resize:vertical}
+  .escolha{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .escolha input{position:absolute; opacity:0; pointer-events:none}
+  .escolha label{
+    margin:0; text-align:center; padding:14px 8px; border-radius:12px; cursor:pointer;
+    background:#fff; border:2px solid var(--rosa-claro); font-size:15px; transition:all .15s;
+  }
+  .escolha input:checked + label{background:var(--rosa); border-color:var(--rosa); color:#fff}
+  .escolha input:focus-visible + label{outline:3px solid var(--marrom)}
+  .linha{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .so-se-vai[hidden]{display:none}
+  .oculto{position:absolute; left:-9999px}
+  button[type=submit]{
+    width:100%; margin-top:22px; padding:16px; border:0; border-radius:999px; cursor:pointer;
+    font:19px "Rye",serif; letter-spacing:.04em; color:#fff; background:var(--rosa-escuro);
+  }
+  button[type=submit]:disabled{opacity:.6; cursor:wait}
+  .erro{color:#b3263e; font-weight:600; font-size:14px; margin-top:12px; text-align:center}
+  .ok{text-align:center; padding:10px 0}
+  .ok .grande{font:28px "Rye",serif; color:var(--rosa); margin:8px 0}
+  .ok p{font-family:"DM Serif Display",serif; font-size:19px; margin:8px 0}
+  .bota{font-size:54px; line-height:1}
+  footer{text-align:center; font-size:13px; color:var(--marrom); margin-top:26px}
+</style>
+</head>
+<body>
+<main>
+  <img class="convite" src="convite.jpg" alt="Convite: Maria Luiza, 20 de dezembro às 19h, Casa de Festa Só Alegria, R. Tirol, 275, Freguesia" width="1135" height="1600">
+
+  <a class="cta" href="#confirmar">Confirmar presença</a>
+
+  <div class="acoes">
+    <a id="mapa" target="_blank" rel="noopener">📍 Como chegar</a>
+    <button type="button" id="agenda">🗓️ Salvar na agenda</button>
+  </div>
+
+  <section class="rsvp" id="confirmar">
+    <div id="formArea">
+      <h2>Você vem?</h2>
+      <p class="sub"><span class="estrela">✳</span> Confirme sua presença <span class="estrela">✳</span></p>
+
+      <!-- As respostas vão para uma planilha Google (ver SCRIPT_URL no fim da página) -->
+      <form name="confirmacao" id="form">
+        <p class="oculto"><label>Não preencha: <input name="campo-extra"></label></p>
+
+        <label for="nome">Seu nome (e sobrenome)</label>
+        <input type="text" id="nome" name="nome" required autocomplete="name" placeholder="Ex.: Ana Souza">
+
+        <label>Vai poder ir?</label>
+        <div class="escolha">
+          <input type="radio" id="sim" name="presenca" value="Vou sim" required>
+          <label for="sim">🤠 Vou sim!</label>
+          <input type="radio" id="nao" name="presenca" value="Não vou poder">
+          <label for="nao">💌 Não vou poder</label>
+        </div>
+
+        <div class="so-se-vai" id="detalhes" hidden>
+          <div class="linha">
+            <div>
+              <label for="adultos">Adultos</label>
+              <input type="number" id="adultos" name="adultos" min="0" max="20" value="1" inputmode="numeric">
+            </div>
+            <div>
+              <label for="criancas">Crianças</label>
+              <input type="number" id="criancas" name="criancas" min="0" max="20" value="0" inputmode="numeric">
+            </div>
+          </div>
+          <label for="acompanhantes">Nome dos acompanhantes (opcional)</label>
+          <input type="text" id="acompanhantes" name="acompanhantes" placeholder="Ex.: João, Pedro (5 anos)">
+        </div>
+
+        <button type="submit" id="enviar">Enviar confirmação</button>
+        <div class="erro" id="erro" role="alert"></div>
+      </form>
+    </div>
+
+    <div class="ok" id="ok" hidden>
+      <div class="bota">👢</div>
+      <div class="grande" id="okTitulo">Yeehaw!</div>
+      <p id="okTexto">Presença confirmada. Te esperamos dia 20/12 às 19h!</p>
+    </div>
+  </section>
+
+  <footer>Casa de Festa Só Alegria · R. Tirol, 275 · Freguesia</footer>
+</main>
+
+<script>
+  // ===== Endereço do Google Apps Script que grava na planilha =====
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwWGV1W7_ROxzYPFWIeYGKWQbotvieW94D7mN2-qW2DLt6kCsZJtWy3DHQIUgoWuwnzDQ/exec";
+
+  // ===== Dados do evento (edite aqui se mudar algo) =====
+  const EVENTO = {
+    titulo: "Festa da Maria Luiza",
+    local: "Casa de Festa Só Alegria - R. Tirol, 275 - Freguesia",
+    inicio: "20261220T190000",   // 20/12/2026 19h
+    fim:    "20261220T230000",   // término estimado
+    fuso:   "America/Sao_Paulo"
+  };
+
+  document.getElementById("mapa").href =
+    "https://www.google.com/maps/search/?api=1&query=" +
+    encodeURIComponent("Casa de Festa Só Alegria, Rua Tirol 275, Freguesia");
+
+  // Arquivo .ics para salvar na agenda (celular ou computador)
+  document.getElementById("agenda").addEventListener("click", () => {
+    const ics = [
+      "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Convite//PT-BR","BEGIN:VEVENT",
+      "UID:maria-luiza-20261220@convite",
+      "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g,"").split(".")[0] + "Z",
+      "DTSTART;TZID=" + EVENTO.fuso + ":" + EVENTO.inicio,
+      "DTEND;TZID=" + EVENTO.fuso + ":" + EVENTO.fim,
+      "SUMMARY:" + EVENTO.titulo,
+      "LOCATION:" + EVENTO.local.replace(/,/g,"\\,"),
+      "END:VEVENT","END:VCALENDAR"
+    ].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], {type:"text/calendar"}));
+    a.download = "festa-maria-luiza.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  // Mostrar adultos/crianças só se a pessoa vai
+  const detalhes = document.getElementById("detalhes");
+  document.querySelectorAll('input[name="presenca"]').forEach(r =>
+    r.addEventListener("change", () => { detalhes.hidden = !document.getElementById("sim").checked; })
+  );
+
+  // Envio sem sair da página
+  const form = document.getElementById("form");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const erro = document.getElementById("erro");
+    const btn = document.getElementById("enviar");
+    erro.textContent = "";
+    const vai = document.getElementById("sim").checked;
+    if (!vai) { form.adultos.value = 0; form.criancas.value = 0; form.acompanhantes.value = ""; }
+
+    // Robôs preenchem o campo escondido; gente de verdade não
+    if (form["campo-extra"].value) return;
+
+    btn.disabled = true; btn.textContent = "Enviando…";
+    try {
+      const dados = new URLSearchParams(new FormData(form));
+      dados.delete("campo-extra");
+      await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: dados });
+      document.getElementById("formArea").hidden = true;
+      const ok = document.getElementById("ok");
+      if (!vai) {
+        document.getElementById("okTitulo").textContent = "Que pena!";
+        document.getElementById("okTexto").textContent = "Obrigado por avisar. Vamos sentir sua falta 💕";
+      }
+      ok.hidden = false;
+      ok.scrollIntoView({behavior:"smooth", block:"center"});
+    } catch (err) {
+      erro.textContent = "Não conseguimos enviar agora. Tente de novo em instantes.";
+      btn.disabled = false; btn.textContent = "Enviar confirmação";
+    }
+  });
+</script>
+</body>
+</html>
