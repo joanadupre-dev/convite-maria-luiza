@@ -70,6 +70,8 @@
   .escolha input:focus-visible + label{outline:3px solid var(--marrom)}
   .linha{display:grid; grid-template-columns:1fr 1fr; gap:12px}
   .so-se-vai[hidden]{display:none}
+  .grupo{margin-top:18px; font-family:"DM Serif Display",serif; font-size:17px; color:var(--rosa-escuro)}
+  .grupo + label{margin-top:8px}
   .oculto{position:absolute; left:-9999px}
   button[type=submit]{
     width:100%; margin-top:22px; padding:16px; border:0; border-radius:999px; cursor:pointer;
@@ -104,10 +106,7 @@
       <form name="confirmacao" id="form">
         <p class="oculto"><label>Não preencha: <input name="campo-extra"></label></p>
 
-        <label for="nome">Seu nome (e sobrenome)</label>
-        <input type="text" id="nome" name="nome" required autocomplete="name" placeholder="Ex.: Ana Souza">
-
-        <label>Vai poder ir?</label>
+        <label>Você vai?</label>
         <div class="escolha">
           <input type="radio" id="sim" name="presenca" value="Vou sim" required>
           <label for="sim">🤠 Vou sim!</label>
@@ -119,15 +118,20 @@
           <div class="linha">
             <div>
               <label for="adultos">Adultos</label>
-              <input type="number" id="adultos" name="adultos" min="0" max="20" value="1" inputmode="numeric">
+              <input type="number" id="adultos" name="adultos" min="1" max="20" value="1" inputmode="numeric">
             </div>
             <div>
               <label for="criancas">Crianças</label>
               <input type="number" id="criancas" name="criancas" min="0" max="20" value="0" inputmode="numeric">
             </div>
           </div>
-          <label for="acompanhantes">Nome dos acompanhantes</label>
-          <input type="text" id="acompanhantes" name="acompanhantes" placeholder="Ex.: João, Pedro (5 anos)">
+          <div id="nomesAdultos"></div>
+          <div id="nomesCriancas"></div>
+        </div>
+
+        <div class="so-se-vai" id="nomeNao" hidden>
+          <label for="nomeRecusa">Seu nome</label>
+          <input type="text" id="nomeRecusa" autocomplete="name" placeholder="Ex.: Ana Souza">
         </div>
 
         <button type="submit" id="enviar">Enviar confirmação</button>
@@ -180,11 +184,61 @@
     document.body.appendChild(a); a.click(); a.remove();
   });
 
-  // Mostrar adultos/crianças só se a pessoa vai
+  // Mostrar campos conforme a resposta
   const detalhes = document.getElementById("detalhes");
-  document.querySelectorAll('input[name="presenca"]').forEach(r =>
-    r.addEventListener("change", () => { detalhes.hidden = !document.getElementById("sim").checked; })
-  );
+  const nomeNao = document.getElementById("nomeNao");
+  const campoNomeNao = document.getElementById("nomeRecusa");
+  function atualizaResposta() {
+    const vai = document.getElementById("sim").checked;
+    const naoVai = document.getElementById("nao").checked;
+    detalhes.hidden = !vai;
+    nomeNao.hidden = !naoVai;
+    campoNomeNao.required = naoVai;
+    document.querySelectorAll("#detalhes input[data-nome]").forEach(i => i.required = vai);
+  }
+  document.querySelectorAll('input[name="presenca"]').forEach(r => r.addEventListener("change", atualizaResposta));
+
+  // Um campo de nome para cada adulto e cada criança (mantém o que já foi digitado)
+  function limita(campo, min) {
+    let n = parseInt(campo.value, 10);
+    if (isNaN(n)) return min;
+    return Math.max(min, Math.min(20, n));
+  }
+  function montaNomes(caixaId, tipo, rotulo, qtd) {
+    const caixa = document.getElementById(caixaId);
+    const atuais = [...caixa.querySelectorAll("input")].map(i => i.value);
+    caixa.innerHTML = "";
+    if (qtd === 0) return;
+    const titulo = document.createElement("div");
+    titulo.className = "grupo";
+    titulo.textContent = qtd === 1 ? "Nome do " + rotulo.toLowerCase() : "Nomes dos " + rotulo.toLowerCase() + "s";
+    if (tipo === "crianca") titulo.textContent = qtd === 1 ? "Nome da criança" : "Nomes das crianças";
+    caixa.appendChild(titulo);
+    for (let i = 0; i < qtd; i++) {
+      const id = tipo + (i + 1);
+      const lab = document.createElement("label");
+      lab.htmlFor = id;
+      lab.textContent = (tipo === "crianca" ? "Criança " : "Adulto ") + (i + 1);
+      const inp = document.createElement("input");
+      inp.type = "text"; inp.id = id; inp.dataset.nome = tipo;
+      inp.required = document.getElementById("sim").checked;
+      inp.placeholder = tipo === "crianca" ? "Ex.: Pedro" : (i === 0 ? "Ex.: Ana Souza" : "Ex.: João Souza");
+      if (i === 0 && tipo === "adulto") inp.autocomplete = "name";
+      inp.value = atuais[i] || "";
+      caixa.append(lab, inp);
+    }
+  }
+  const campoAdultos = document.getElementById("adultos");
+  const campoCriancas = document.getElementById("criancas");
+  function atualizaNomes() {
+    montaNomes("nomesAdultos", "adulto", "Adulto", limita(campoAdultos, 1));
+    montaNomes("nomesCriancas", "crianca", "Criança", limita(campoCriancas, 0));
+  }
+  campoAdultos.addEventListener("input", atualizaNomes);
+  campoCriancas.addEventListener("input", atualizaNomes);
+  campoAdultos.addEventListener("change", () => { campoAdultos.value = limita(campoAdultos, 1); });
+  campoCriancas.addEventListener("change", () => { campoCriancas.value = limita(campoCriancas, 0); });
+  atualizaNomes();
 
   // Envio sem sair da página
   const form = document.getElementById("form");
@@ -194,15 +248,26 @@
     const btn = document.getElementById("enviar");
     erro.textContent = "";
     const vai = document.getElementById("sim").checked;
-    if (!vai) { form.adultos.value = 0; form.criancas.value = 0; form.acompanhantes.value = ""; }
 
     // Robôs preenchem o campo escondido; gente de verdade não
     if (form["campo-extra"].value) return;
 
     btn.disabled = true; btn.textContent = "Enviando…";
     try {
-      const dados = new URLSearchParams(new FormData(form));
-      dados.delete("campo-extra");
+      const dados = new URLSearchParams();
+      dados.set("presenca", vai ? "Vou sim" : "Não vou poder");
+      if (vai) {
+        const adultos = [...document.querySelectorAll('#nomesAdultos input')].map(i => i.value.trim()).filter(Boolean);
+        const criancas = [...document.querySelectorAll('#nomesCriancas input')].map(i => i.value.trim()).filter(Boolean);
+        const todos = adultos.concat(criancas);
+        dados.set("nome", todos[0] || "");
+        dados.set("adultos", adultos.length);
+        dados.set("criancas", criancas.length);
+        dados.set("acompanhantes", todos.slice(1).join(", "));
+      } else {
+        dados.set("nome", campoNomeNao.value.trim());
+        dados.set("adultos", 0); dados.set("criancas", 0); dados.set("acompanhantes", "");
+      }
       await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body: dados });
       document.getElementById("formArea").hidden = true;
       const ok = document.getElementById("ok");
